@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suzul: your console at 60 fps, on your Mac</title>
+  <meta name="description" content="Suzul shows your PlayStation, Xbox or Switch on your Mac through a USB capture card and generates a new frame between every two, so 30 fps games play at 60. Free and open source.">
+  <meta property="og:title" content="Suzul: your console at 60 fps, on your Mac">
+  <meta property="og:description" content="Frame generation for consoles on the Mac, through a USB capture card. Free and open source.">
+  <meta property="og:image" content="https://suzul.dikyol.dev/og.png">
+  <meta property="og:url" content="https://suzul.dikyol.dev/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="icon-256.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- GitHub's mark and star, from Primer Octicons (MIT); the mark is used to link to GitHub. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="#"><img src="icon-256.png" alt="" width="26" height="26">suzul</a>
+      <nav>
+        <a href="#demo">See it</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a class="gh-pill" href="https://github.com/omerdikyol/suzul" aria-label="Suzul on GitHub">
+          <svg class="ic"><use href="#i-github"/></svg><span class="gh-name">GitHub</span>
+          <span class="gh-stars"><svg class="ic"><use href="#i-star"/></svg><b data-stars>Star</b></span>
+        </a>
+        <a class="btn small" href="#install">Get Suzul</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-band">
+      <canvas class="sky" aria-hidden="true"></canvas>
+      <div class="hero wrap">
+        <p class="label">for PlayStation, Xbox and Switch · on the Mac</p>
+        <h1>Your console at 60 fps, <br class="wide">on your Mac.</h1>
+        <p class="lead">Suzul shows your console through a USB capture card and makes a new frame between every two,
+          so a 30 fps game reaches your screen at 60. Built only on what macOS already has.</p>
+        <div class="actions">
+          <a class="btn" href="#install">Get Suzul</a>
+          <a class="btn ghost" href="https://github.com/omerdikyol/suzul"><svg class="ic"><use href="#i-github"/></svg>View on GitHub</a>
+        </div>
+        <p class="req">macOS 26 or later · Apple silicon · a USB capture card · Free, MIT license</p>
+      </div>
+    </section>
+
+    <section class="shot wrap" aria-label="Suzul on a Mac">
+      <img src="screenshot.png" alt="Suzul's window: the game on the left, the settings sidebar with the frame rate and cadence strip on the right" width="1600" height="786">
+    </section>
+
+    <section id="demo" class="feature wrap">
+      <p class="label">01 · See it</p>
+      <h2>The same motion, twice. <span>On the left, the 30 frames a second a console sends. On the right, what Suzul shows:
+        every real frame, and a generated one between each pair.</span></h2>
+      <div class="demo">
+        <figure>
+          <canvas class="lane" data-rate="30" aria-label="The scene at 30 frames a second"></canvas>
+          <figcaption><b>Console</b> <span>30 fps</span></figcaption>
+          <canvas class="strip" data-rate="30" aria-hidden="true"></canvas>
+        </figure>
+        <figure>
+          <canvas class="lane" data-rate="60" data-suzul aria-label="The scene with Suzul's generated frames"></canvas>
+          <figcaption><b>Suzul</b> <span class="rate-label">60 fps</span>
+            <span class="rates" role="group" aria-label="Suzul's frame rate"><button data-set="60" aria-pressed="true">60</button><button data-set="120" aria-pressed="false">120</button></span></figcaption>
+          <canvas class="strip" data-rate="60" data-suzul aria-hidden="true"></canvas>
+        </figure>
+      </div>
+      <p class="caption">Drawn live in your browser. The strips below show each frame as Suzul's own cadence strip does:
+        tall bars are real frames, short hollow ones are generated. 120 needs a 120 Hz screen to look different.</p>
+    </section>
+
+    <section id="features" class="feature wrap">
+      <p class="label">02 · Features</p>
+      <h2>Made for playing, not just watching. <span>Everything runs on your Mac's GPU and Neural Engine, with Apple's own frameworks.</span></h2>
+      <div class="grid">
+        <article><h3>30 → 60, or 120</h3><p>One generated frame between every two real ones at 1080p, or three for 120 fps at 720p on a 120 Hz screen.</p></article>
+        <article><h3>A sharp picture</h3><p>MetalFX upscaling to your screen's real pixels, adjustable sharpening, and the console's colours shown as it sends them.</p></article>
+        <article><h3>HDR</h3><p>On an XDR or HDR screen, highlights are expanded up to 1000 nits while mid-tones stay put, much like RTX Video HDR.</p></article>
+        <article><h3>HUD protection</h3><p>Still HUD text, crosshairs and health bars are copied from the real frame, so they stay crisp while the world moves.</p></article>
+        <article><h3>Clean cuts</h3><p>At a cut to another shot nothing is generated, so you never see two unrelated pictures blended together.</p></article>
+        <article><h3>Sound in step</h3><p>The game's sound is delayed by exactly as much as the picture, measured live, so voices match lips.</p></article>
+        <article><h3>See what happens</h3><p>Frame rate, 1% low, delay and a cadence strip of every frame. Stutter shows up as it happens.</p></article>
+        <article><h3>Explains itself</h3><p>Every setting has a hover explanation, and a help page covers the technology behind each one.</p></article>
+      </div>
+    </section>
+
+    <section id="how" class="feature wrap">
+      <p class="label">03 · How it works</p>
+      <h2>Five steps, every frame. <span>No drivers, no kernel extensions, no extra hardware beyond the card.</span></h2>
+      <ol class="steps">
+        <li><b>Capture</b><span>The card is read with AVFoundation: uncompressed 1080p at 60 Hz, with the card's own timestamps.</span></li>
+        <li><b>Find the real frames</b><span>A 30 fps game sends each frame twice. Suzul learns the difference between a repeat and a new frame as you play.</span></li>
+        <li><b>Generate</b><span>Apple's VTLowLatencyFrameInterpolation, the machine-learning interpolator in VideoToolbox, makes the frame in between. Where macOS limits it to 720p per pass, 1080p is generated as four tiles.</span></li>
+        <li><b>Picture</b><span>A Metal shader handles colour, sharpening and contrast; MetalFX scales to your screen; HDR10 output for EDR screens.</span></li>
+        <li><b>Pace</b><span>Real and generated frames are shown at evenly spaced times on a fixed delay, and the sound is held back to match.</span></li>
+      </ol>
+    </section>
+
+    <section class="feature wrap">
+      <p class="label">04 · Measured</p>
+      <h2>Real numbers, from one real setup. <span>A MacBook Pro with an M4 on macOS 26.6, a PS5 running GTA 6, and an inexpensive USB 3 capture card.</span></h2>
+      <div class="facts">
+        <div><strong>60</strong><span>frames a second on screen, from the game's 30</span></div>
+        <div><strong>13 ms</strong><span>to generate each new 1080p frame</span></div>
+        <div><strong>~60 ms</strong><span>from capture to screen, including the card's own delay of about 20 ms</span></div>
+      </div>
+      <p class="note">Frame generation adds delay you can feel in fast, twitchy games. For a 30 fps open-world game the smoothness is usually worth it.
+        GTA 6 also holds a frame for 50 ms now and then on its own; Suzul spreads it out but cannot hide it completely.</p>
+    </section>
+
+    <section id="install" class="install wrap">
+      <h2>Get Suzul</h2>
+      <div class="rows">
+        <div class="row">
+          <div><h3>You need</h3><p>A Mac with Apple silicon and macOS 26 or later, a USB capture card that offers 1080p at 60 fps uncompressed (many inexpensive USB 3 cards do), and an HDMI cable.</p></div>
+        </div>
+        <div class="row">
+          <div><h3>Build and install</h3><p>Needs Xcode or the Command Line Tools. Puts Suzul in your Applications folder.</p></div>
+          <div class="row-actions"><div class="cmd"><code>git clone https://github.com/omerdikyol/suzul &amp;&amp; suzul/scripts/build-app.sh --install</code><button class="copy" data-copy>Copy</button></div></div>
+        </div>
+        <div class="row">
+          <div><h3>Set up the console</h3><p>Video output 1080p at 60 Hz, HDR off. On a PlayStation, also turn HDCP off in Settings › System › HDMI, or the picture stays black.</p></div>
+        </div>
+        <div class="row">
+          <div><h3>Then</h3><p>Open Suzul, allow Camera (that is how macOS sees a capture card) and Microphone, and pick your card. <kbd>Tab</kbd> shows the settings, <kbd>F</kbd> plays full screen.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq wrap">
+      <h2>Questions</h2>
+      <details><summary>Does it add input delay?</summary><p>Yes, about 30 ms on top of your capture card's own delay: to make the frame in between, Suzul has to wait for the next real one. You can turn frame generation off with <kbd>G</kbd> at any time.</p></details>
+      <details><summary>Which consoles and cards work?</summary><p>Anything that outputs HDMI: PlayStation, Xbox, Switch. Most USB 3 capture cards that offer uncompressed 1080p at 60 fps work. It was built and tested with a PS5 and an Xbox Series S and one inexpensive card; reports from other setups are welcome on GitHub.</p></details>
+      <details><summary>Why does it need macOS 26 and Apple silicon?</summary><p>Apple's low-latency frame interpolator, which makes the new frames, arrived in macOS 26 and runs on Apple silicon.</p></details>
+      <details><summary>The picture looks washed out.</summary><p>Turn HDR off on the console: a capture card shows an HDR signal flat and grey. Suzul's own HDR, contrast and colour settings work on top of a normal signal.</p></details>
+      <details><summary>Is it free?</summary><p>Yes. Free and open source under the MIT license. It began as a fork of <a href="https://github.com/KyleCurtisBiz/MacFrameGen">MacFrameGen</a>.</p></details>
+    </section>
+  </main>
+
+  <footer class="foot-band">
+    <div class="foot wrap">
+      <div class="foot-brand"><img src="icon-256.png" alt="" width="32" height="32"><p><b>suzul</b> comes from <i>süzül</i>, Turkish for glide.</p></div>
+      <nav><a class="with-ic" href="https://github.com/omerdikyol/suzul"><svg class="ic"><use href="#i-github"/></svg>GitHub</a><a href="https://dikyol.dev">More apps</a><a href="https://github.com/omerdikyol/suzul/blob/main/LICENSE">MIT license</a></nav>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>
